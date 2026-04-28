@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Massimo — Muebles & Diseño</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F5F0E8;
+      --warm-white: #FAF8F4;
+      --sand: #E8DFD0;
+      --bark: #9C8B78;
+      --espresso: #3D2E22;
+      --charcoal: #2A2520;
+      --gold: #C4A96B;
+      --gold-light: #D4B97B;
+      --text-muted: #8B7D6B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--warm-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(250, 248, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(156, 139, 120, 0.15);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-top: 72px;
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-image { display: none; }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sand);
+      border: 1px solid rgba(196, 169, 107, 0.4);
+      color: var(--bark);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--espresso);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--bark);
+    }
+
+    .hero-image {
+      position: relative;
+      height: 100%;
+      /*overflow: hidden; */
+    }
+    .hero-image img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .hero-image::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--cream) 0%, transparent 30%);
+      z-index: 1;
+    }
+    .hero-stat {
+      position: absolute;
+      bottom: 60px; left: -40px;
+      background: var(--warm-white);
+      padding: 20px 28px;
+      border-left: 3px solid var(--gold);
+      z-index: 2;
+      box-shadow: 0 8px 40px rgba(61, 46, 34, 0.12);
+    }
+
+    /* BUTTONS */
+    .btn-primary {
+      display: inline-block;
+      background: var(--espresso);
+      color: var(--cream);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover {
+      background: var(--charcoal);
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid var(--espresso);
+      color: var(--espresso);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 15px 36px;
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s, transform 0.2s;
+    }
+    .btn-outline:hover {
+      background: var(--espresso);
+      color: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    /* SECTION LABELS */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .section-label::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      color: var(--espresso);
+      line-height: 1.15;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--bark);
+    }
+
+    /* SERVICES GRID */
+    .service-card {
+      border: 1px solid rgba(156, 139, 120, 0.2);
+      padding: 36px 32px;
+      background: var(--warm-white);
+      transition: border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .service-card:hover {
+      border-color: rgba(196, 169, 107, 0.5);
+      box-shadow: 0 12px 48px rgba(61, 46, 34, 0.08);
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--sand);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    /* PROJECTS GRID */
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .project-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .project-card:hover img { transform: scale(1.04); }
+    .project-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 24px;
+      background: linear-gradient(to top, rgba(42, 37, 32, 0.85) 0%, transparent 100%);
+      transform: translateY(8px);
+      transition: transform 0.3s;
+    }
+    .project-card:hover .project-overlay { transform: translateY(0); }
+    .project-tag {
+      display: inline-block;
+      background: rgba(196, 169, 107, 0.9);
+      color: var(--espresso);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      margin-bottom: 8px;
+    }
+
+    /* COUNTERS */
+    .counter-section {
+      background: var(--espresso);
+      color: var(--cream);
+    }
+    .counter-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 4.5rem);
+      font-weight: 300;
+      color: var(--gold);
+    }
+    .counter-divider {
+      width: 1px;
+      background: rgba(245, 240, 232, 0.15);
+      align-self: stretch;
+    }
+
+    /* PROCESS */
+    .process-step {
+      position: relative;
+      padding-left: 32px;
+      border-left: 1px solid rgba(156, 139, 120, 0.25);
+    }
+    .process-step::before {
+      content: '';
+      position: absolute;
+      left: -5px; top: 4px;
+      width: 9px; height: 9px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .process-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+
+    /* TESTIMONIAL */
+    .testimonial-card {
+      background: var(--cream);
+      border: 1px solid rgba(156, 139, 120, 0.2);
+      padding: 40px;
+    }
+    .stars { color: var(--gold); letter-spacing: 2px; }
+
+    /* TEAM */
+    .team-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .team-card img {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover;
+      filter: saturate(0.7);
+      transition: filter 0.3s, transform 0.4s;
+    }
+    .team-card:hover img {
+      filter: saturate(1);
+      transform: scale(1.02);
+    }
+    .team-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 24px 20px;
+      background: linear-gradient(to top, rgba(42, 37, 32, 0.9) 0%, transparent 100%);
+    }
+
+    /* BLOG */
+    .blog-card { cursor: pointer; }
+    .blog-card img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .blog-card:hover img { transform: scale(1.03); }
+    .blog-category {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* NEWSLETTER */
+    .newsletter-section { background: var(--sand); }
+    .newsletter-input {
+      background: var(--warm-white);
+      border: 1px solid rgba(156, 139, 120, 0.3);
+      color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      padding: 16px 20px;
+      outline: none;
+      width: 100%;
+      transition: border-color 0.2s;
+    }
+    .newsletter-input:focus {
+      border-color: var(--gold);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--charcoal);
+      color: rgba(245, 240, 232, 0.7);
+    }
+    footer a {
+      color: rgba(245, 240, 232, 0.6);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    footer a:hover { color: var(--gold); }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px; height: 38px;
+      border: 1px solid rgba(245, 240, 232, 0.2);
+      color: rgba(245, 240, 232, 0.6);
+      text-decoration: none;
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* MOBILE NAV */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--warm-white);
+      z-index: 200;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--espresso);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    .cta-final{
+        background-image: url('img/texturas_naturales_tinekhome_2.jpg');
+        background-position:center;
+        background-size: cover;
+        position:relative
+
+    }
+
+    .cta-final::after{
+        content:'';
+        position:absolute;
+        inset:0;
+        width:100%;
+        background:rgba(36, 33, 30, 0.85);
+    }
+
+    .cta-final-content{
+        position:relative;
+        z-index:1;
+    }   
+
+    /* SCROLL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    font-size: 24px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 9999;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+}
+  </style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button onclick="toggleMenu()" style="position:absolute;top:24px;right:24px;background:none;border:none;font-size:24px;cursor:pointer;color:var(--espresso)">✕</button>
+  <a href="#">Inicio</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#blog">Blog</a>
+  <a href="#contacto">Contacto</a>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div style="max-width:1280px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between;">
+    <a href="#" class="font-display" style="font-size:1.6rem;font-weight:300;letter-spacing:0.12em;color:var(--espresso);text-decoration:none;">MASSIMO</a>
+
+    <div style="display:flex;gap:36px;" class="hidden md:flex">
+      <a href="#servicios" style="font-size:13px;font-weight:500;letter-spacing:0.05em;color:var(--charcoal);text-decoration:none;opacity:0.7;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.7">Servicios</a>
+      <a href="#proyectos" style="font-size:13px;font-weight:500;letter-spacing:0.05em;color:var(--charcoal);text-decoration:none;opacity:0.7;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.7">Proyectos</a>
+      <a href="#nosotros" style="font-size:13px;font-weight:500;letter-spacing:0.05em;color:var(--charcoal);text-decoration:none;opacity:0.7;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.7">Nosotros</a>
+      <a href="#blog" style="font-size:13px;font-weight:500;letter-spacing:0.05em;color:var(--charcoal);text-decoration:none;opacity:0.7;transition:opacity 0.2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.7">Blog</a>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:16px;">
+      <a href="#contacto" class="btn-primary" style="padding:10px 24px;font-size:12px;" class="hidden md:inline-block">Consulta gratis</a>
+      <button onclick="toggleMenu()" style="background:none;border:none;cursor:pointer;display:flex;flex-direction:column;gap:5px;" class="md:hidden" id="menuBtn">
+        <span style="width:22px;height:1.5px;background:var(--espresso);display:block;"></span>
+        <span style="width:22px;height:1.5px;background:var(--espresso);display:block;"></span>
+        <span style="width:16px;height:1.5px;background:var(--espresso);display:block;"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div style="padding: 80px 24px 80px 60px; max-width: 620px;">
+    <div class="hero-badge reveal" style="margin-bottom:28px;">Diseño de interiores · Desde 1991</div>
+    <h1 class="hero-title reveal" style="transition-delay:0.1s;margin-bottom:24px;">
+      El arte de los<br /><em>espacios que</em><br />te definen
+    </h1>
+    <p class="reveal" style="transition-delay:0.2s;color:var(--text-muted);font-size:16px;line-height:1.75;margin-bottom:40px;max-width:440px;">
+      Transformamos tu hogar, oficina o espacio comercial con muebles y decoración de autor. Cada pieza, elegida con intención.
+    </p>
+    <div class="reveal" style="transition-delay:0.3s;display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="#proyectos" class="btn-primary">Ver proyectos</a>
+      <a href="#servicios" class="btn-outline">Nuestros servicios</a>
+    </div>
+    <div class="reveal" style="transition-delay:0.4s;margin-top:56px;display:flex;gap:40px;">
+      <div>
+        <div class="font-display" style="font-size:2.2rem;font-weight:300;color:var(--espresso);">260<span style="color:var(--gold);">+</span></div>
+        <div style="font-size:12px;color:var(--text-muted);font-weight:500;letter-spacing:0.05em;margin-top:2px;">Proyectos completados</div>
+      </div>
+      <div style="width:1px;background:var(--sand);"></div>
+      <div>
+        <div class="font-display" style="font-size:2.2rem;font-weight:300;color:var(--espresso);">30<span style="color:var(--gold);">+</span></div>
+        <div style="font-size:12px;color:var(--text-muted);font-weight:500;letter-spacing:0.05em;margin-top:2px;">Años de experiencia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-image">
+    <img src="img/image-banner.webp" alt="Sala principal Massimo" />
+    <div class="hero-stat reveal" style="transition-delay:0.5s;">
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--bark);margin-bottom:4px;">Satisfacción</div>
+      <div class="font-display" style="font-size:2rem;font-weight:300;color:var(--espresso);">98<span style="color:var(--gold);">%</span></div>
+      <div style="font-size:11px;color:var(--text-muted);">de clientes felices</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="servicios" style="background:var(--warm-white);padding:100px 24px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="margin-bottom:60px;">
+      <div class="section-label reveal" style="margin-bottom:16px;">Quiénes somos</div>
+      <h2 class="section-title reveal" style="max-width:500px;transition-delay:0.1s;">
+        Diseño de <em>interiores</em><br />que transforma espacios
+      </h2>
+      <p class="reveal" style="transition-delay:0.2s;color:var(--text-muted);font-size:15px;line-height:1.75;max-width:500px;margin-top:16px;">
+        Desde sofás de autor hasta decoración a medida, nuestro equipo convierte tu visión en un espacio único y funcional.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgba(156,139,120,0.15);">
+      <div class="service-card reveal" style="transition-delay:0s;">
+        <div class="service-number">01</div>
+        <h3 class="font-display" style="font-size:1.4rem;font-weight:400;color:var(--espresso);margin-bottom:12px;">Diseño Residencial</h3>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Transformamos hogares con muebles seleccionados y decoración que refleja tu personalidad.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.08s;">
+        <div class="service-number">02</div>
+        <h3 class="font-display" style="font-size:1.4rem;font-weight:400;color:var(--espresso);margin-bottom:12px;">Espacios Comerciales</h3>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Diseño de oficinas, lobbies y locales que proyectan profesionalismo y estilo propio.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.16s;">
+        <div class="service-number">03</div>
+        <h3 class="font-display" style="font-size:1.4rem;font-weight:400;color:var(--espresso);margin-bottom:12px;">Consultoría de Estilo</h3>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Sesiones personalizadas para definir paletas, materiales y piezas clave de tu espacio.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.24s;">
+        <div class="service-number">04</div>
+        <h3 class="font-display" style="font-size:1.4rem;font-weight:400;color:var(--espresso);margin-bottom:12px;">Remodelación Integral</h3>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Gestionamos todo el proceso de renovación, desde el concepto hasta la entrega final.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="nosotros" style="background:var(--cream);padding:100px 24px;overflow:hidden;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;" class="about-grid">
+    <div class="reveal">
+      <div style="position:relative;">
+        <img src="img/nuestra-historia.jpg" alt="Taller Massimo" style="width:100%;height:auto;" />
+        <div style="position:absolute;bottom:-20px;right:-20px;background:var(--espresso);padding:28px 32px;color:var(--cream);">
+          <div class="font-display" style="font-size:0.85rem;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Fundada en</div>
+          <div class="font-display" style="font-size:2.5rem;font-weight:300;">1991</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label reveal" style="margin-bottom:20px;">Nuestra historia</div>
+      <h2 class="section-title reveal" style="transition-delay:0.1s;margin-bottom:24px;">
+        Donde cada espacio<br /><em>cobra vida</em> propia
+      </h2>
+      <p class="reveal" style="transition-delay:0.15s;color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:20px;">
+        Massimo nació de la convicción de que los muebles no son solo objetos: son el alma de un espacio. Con más de tres décadas de experiencia, combinamos artesanía italiana con diseño contemporáneo.
+      </p>
+      <ul class="reveal" style="transition-delay:0.2s;list-style:none;margin-bottom:36px;">
+        <li style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(156,139,120,0.2);font-size:14px;color:var(--charcoal);">
+          <span style="color:var(--gold);font-size:18px;">—</span> Materiales de primera calidad, origen sostenible
+        </li>
+        <li style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(156,139,120,0.2);font-size:14px;color:var(--charcoal);">
+          <span style="color:var(--gold);font-size:18px;">—</span> Garantía de 5 años en todos los productos
+        </li>
+        <li style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(156,139,120,0.2);font-size:14px;color:var(--charcoal);">
+          <span style="color:var(--gold);font-size:18px;">—</span> Diseño personalizado y asesoría integral
+        </li>
+        <li style="display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14px;color:var(--charcoal);">
+          <span style="color:var(--gold);font-size:18px;">—</span> Tecnologías de visualización 3D
+        </li>
+      </ul>
+      <a href="#contacto" class="btn-primary reveal" style="transition-delay:0.3s;">Conocer más</a>
+    </div>
+  </div>
+  <style>
+    @media(max-width:768px) { .about-grid { grid-template-columns: 1fr; gap: 40px; } }
+  </style>
+</section>
+
+<!-- COUNTERS -->
+<section class="counter-section" style="padding:80px 24px;">
+  <div style="max-width:1200px;margin:0 auto;display:flex;align-items:stretch;flex-wrap:wrap;gap:0;" id="counters">
+    <div style="flex:1;min-width:200px;padding:40px;text-align:center;border-right:1px solid rgba(245,240,232,0.1);">
+      <div class="counter-num font-display" data-target="80">0</div>
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.5);margin-top:8px;">Años de experiencia</div>
+    </div>
+    <div class="counter-divider" style="width:1px;"></div>
+    <div style="flex:1;min-width:200px;padding:40px;text-align:center;border-right:1px solid rgba(245,240,232,0.1);">
+      <div class="counter-num font-display" data-target="260">0</div>
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.5);margin-top:8px;">Proyectos completados</div>
+    </div>
+    <div class="counter-divider" style="width:1px;"></div>
+    <div style="flex:1;min-width:200px;padding:40px;text-align:center;border-right:1px solid rgba(245,240,232,0.1);">
+      <div class="counter-num font-display" data-target="45">0</div>
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.5);margin-top:8px;">Diseñadores expertos</div>
+    </div>
+    <div class="counter-divider" style="width:1px;"></div>
+    <div style="flex:1;min-width:200px;padding:40px;text-align:center;">
+      <div class="counter-num font-display" data-target="98">0</div>
+      <div style="font-size:11px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.5);margin-top:8px;">% Satisfacción</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="background:var(--warm-white);padding:100px 24px;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;" class="process-grid">
+    <div>
+      <div class="section-label reveal" style="margin-bottom:20px;">Cómo trabajamos</div>
+      <h2 class="section-title reveal" style="transition-delay:0.1s;margin-bottom:16px;">
+        Un proceso <em>cuidado</em><br />en cada detalle
+      </h2>
+      <p class="reveal" style="transition-delay:0.2s;color:var(--text-muted);font-size:15px;line-height:1.75;margin-bottom:48px;">
+        Nuestro método garantiza resultados excepcionales, del concepto a la entrega final.
+      </p>
+
+      <div style="display:flex;flex-direction:column;gap:0;">
+        <div class="process-step reveal" style="padding-bottom:36px;transition-delay:0.1s;">
+          <div class="process-num">01</div>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:400;color:var(--espresso);margin:8px 0;">Consulta inicial</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Escuchamos tu visión, tus necesidades y el espíritu del espacio que quieres crear.</p>
+        </div>
+        <div class="process-step reveal" style="padding-bottom:36px;transition-delay:0.15s;">
+          <div class="process-num">02</div>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:400;color:var(--espresso);margin:8px 0;">Diseño & Planificación</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Desarrollamos propuestas visuales en 3D con selección de muebles, materiales y paleta de color.</p>
+        </div>
+        <div class="process-step reveal" style="padding-bottom:36px;transition-delay:0.2s;">
+          <div class="process-num">03</div>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:400;color:var(--espresso);margin:8px 0;">Implementación</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Coordinamos proveedores, instalación y cada elemento del proyecto con absoluta precisión.</p>
+        </div>
+        <div class="process-step reveal" style="transition-delay:0.25s;">
+          <div class="process-num">04</div>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:400;color:var(--espresso);margin:8px 0;">Entrega del proyecto</h3>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Recibís tu espacio completamente terminado, con garantía extendida y seguimiento post-entrega.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="position:sticky;top:100px;">
+      <img src="img/nuetro-proceso.jpg" alt="Proceso" style="width:100%;height:auto;" />
+      <div style="margin-top:24px;background:var(--espresso);padding:32px;color:var(--cream);display:flex;align-items:center;gap:20px;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:var(--gold);line-height:1;">→</div>
+        <div>
+          <div style="font-size:14px;font-weight:500;margin-bottom:4px;">¿Listo para empezar?</div>
+          <a href="#contacto" style="font-size:12px;color:var(--gold);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;">Agenda tu consulta gratis</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    @media(max-width:768px) { .process-grid { grid-template-columns: 1fr; } }
+  </style>
+</section>
+
+<!-- PROJECTS -->
+<section id="proyectos" style="background:var(--cream);padding:100px 24px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:56px;">
+      <div>
+        <div class="section-label reveal" style="margin-bottom:16px;">Nuestros proyectos</div>
+        <h2 class="section-title reveal" style="transition-delay:0.1s;">Proyectos que <em>hablan</em><br />por sí solos</h2>
+      </div>
+      <a href="#" class="btn-outline reveal" style="transition-delay:0.2s;">Ver todo el portafolio</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;" class="projects-grid">
+      <div class="project-card reveal" style="grid-column:1/3;grid-row:1/2;height:420px;transition-delay:0s;">
+        <img src="img/proyectos-1.jpg" alt="Luxury Skyline" style="width:100%;height:100%;object-fit:cover;" />
+        <div class="project-overlay">
+          <div class="project-tag">Residencial · 2025</div>
+          <h3 class="font-display" style="font-size:1.5rem;font-weight:300;color:white;">Luxury Skyline</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;">Ciudad de México</p>
+        </div>
+      </div>
+      <div class="project-card reveal" style="grid-column:3/4;grid-row:1/2;height:420px;transition-delay:0.1s;">
+        <img src="img/proyectos-2.jpg" alt="Bohemian Rhapsody" style="width:100%;height:100%;object-fit:cover;" />
+        <div class="project-overlay">
+          <div class="project-tag">Residencial · 2025</div>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:300;color:white;">Bohemian Rhapsody</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;">Guadalajara</p>
+        </div>
+      </div>
+      <div class="project-card reveal" style="grid-column:1/2;height:320px;transition-delay:0.15s;">
+        <img src="img/proyectos-3.jpg" alt="Vintage Glamour" style="width:100%;height:100%;object-fit:cover;" />
+        <div class="project-overlay">
+          <div class="project-tag">Residencial · 2025</div>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:300;color:white;">Vintage Glamour</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;">Monterrey</p>
+        </div>
+      </div>
+      <div class="project-card reveal" style="grid-column:2/4;height:320px;transition-delay:0.2s;">
+        <img src="img/proyectos-4.jpg" alt="Titan Office" style="width:100%;height:100%;object-fit:cover;" />
+        <div class="project-overlay">
+          <div class="project-tag">Comercial · 2025</div>
+          <h3 class="font-display" style="font-size:1.3rem;font-weight:300;color:white;">Titan Office Interior</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;">Ciudad de México</p>
+        </div>
+      </div>
+    </div>
+    <style>
+      @media(max-width:768px) {
+        .projects-grid { grid-template-columns: 1fr !important; }
+        .projects-grid .project-card { grid-column: 1/2 !important; height: 240px !important; }
+      }
+    </style>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section style="background:var(--espresso);padding:100px 24px;">
+  <div style="max-width:900px;margin:0 auto;text-align:center;">
+    <div class="section-label reveal" style="justify-content:center;margin-bottom:20px;color:rgba(196,169,107,0.8);">Lo que dicen nuestros clientes</div>
+    <h2 class="section-title reveal" style="transition-delay:0.1s;color:var(--cream);margin-bottom:60px;">
+      Palabras que nos <em>inspiran</em>
+    </h2>
+
+    <div class="testimonial-card reveal" style="transition-delay:0.2s;background:rgba(245,240,232,0.06);border-color:rgba(196,169,107,0.2);">
+      <div class="stars" style="font-size:20px;margin-bottom:20px;">★★★★★</div>
+      <p class="font-display" style="font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:300;font-style:italic;color:var(--cream);line-height:1.6;margin-bottom:28px;">
+        "Del concepto a la realidad, el equipo convirtió mi visión en un espacio impresionante y funcional. No podría estar más contenta con el resultado."
+      </p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:16px;">
+        <img src="https://placehold.co/48x48/9C8B78/FAF8F4?text=M" alt="Morgan" style="width:48px;height:48px;border-radius:50%;object-fit:cover;" />
+        <div style="text-align:left;">
+          <div style="font-size:14px;font-weight:500;color:var(--cream);">Morgan Dufresne</div>
+          <div style="font-size:12px;color:var(--gold);">Dueña de empresa · 4.8 estrellas</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="transition-delay:0.3s;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:48px;">
+      <div style="width:8px;height:8px;background:var(--gold);border-radius:50%;"></div>
+      <div style="width:6px;height:6px;background:rgba(196,169,107,0.4);border-radius:50%;"></div>
+      <div style="width:6px;height:6px;background:rgba(196,169,107,0.4);border-radius:50%;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section style="background:var(--warm-white);padding:100px 24px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:60px;">
+      <div class="section-label reveal" style="justify-content:center;margin-bottom:16px;">Nuestro equipo</div>
+      <h2 class="section-title reveal" style="transition-delay:0.1s;">Los expertos <em>detrás</em><br />de cada espacio</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;">
+      <div class="team-card reveal" style="transition-delay:0s;">
+        <img src="https://placehold.co/300x400/D4B97B/3D2E22?text=Mark+J." alt="Mark Jackson" />
+        <div class="team-overlay">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;color:white;">Mark Jackson</div>
+          <div style="font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">Director Creativo</div>
+        </div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:0.08s;">
+        <img src="https://placehold.co/300x400/9C8B78/FAF8F4?text=Valeria+N." alt="Valeria Novikova" />
+        <div class="team-overlay">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;color:white;">Valeria Novikova</div>
+          <div style="font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">Diseñadora Senior</div>
+        </div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:0.16s;">
+        <img src="https://placehold.co/300x400/3D2E22/E8DFD0?text=Alex+P." alt="Alex Podzemsky" />
+        <div class="team-overlay">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;color:white;">Alex Podzemsky</div>
+          <div style="font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">Arquitecto</div>
+        </div>
+      </div>
+      <div class="team-card reveal" style="transition-delay:0.24s;">
+        <img src="https://placehold.co/300x400/C4A96B/3D2E22?text=Helen+R." alt="Helen Reeves" />
+        <div class="team-overlay">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:300;color:white;">Helen Reeves</div>
+          <div style="font-size:11px;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;">Especialista en Color</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" style="background:var(--cream);padding:100px 24px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:56px;">
+      <div>
+        <div class="section-label reveal" style="margin-bottom:16px;">Blog & Tendencias</div>
+        <h2 class="section-title reveal" style="transition-delay:0.1s;">Ideas para <em>inspirarte</em></h2>
+      </div>
+      <a href="#" class="btn-outline reveal" style="transition-delay:0.2s;">Ver todos los artículos</a>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;">
+      <div class="blog-card reveal" style="transition-delay:0s;">
+        <div style="overflow:hidden;margin-bottom:20px;">
+          <img src="img/interiores.jpg" alt="Blog 1" />
+        </div>
+        <div class="blog-category" style="margin-bottom:8px;">Interiores · Dic 2025</div>
+        <h3 class="font-display" style="font-size:1.3rem;font-weight:400;color:var(--espresso);margin-bottom:10px;line-height:1.3;">Cuatro ideas para aprovechar espacios pequeños</h3>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Descubre cómo los muebles multifuncionales y el diseño estratégico transforman cualquier espacio.</p>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:0.1s;">
+        <div style="overflow:hidden;margin-bottom:20px;">
+          <img src="img/paleta-de-color-decoracion-3.webp" alt="Blog 2" />
+        </div>
+        <div class="blog-category" style="margin-bottom:8px;">Tendencias · Dic 2025</div>
+        <h3 class="font-display" style="font-size:1.3rem;font-weight:400;color:var(--espresso);margin-bottom:10px;line-height:1.3;">Las paletas de color que dominarán el 2025</h3>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Terracota, verde salvia y beige son protagonistas en los hogares más elegantes de este año.</p>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:0.2s;">
+        <div style="overflow:hidden;margin-bottom:20px;">
+          <img src="img/fabricacion-de-muebles.jpeg" alt="Blog 3" />
+        </div>
+        <div class="blog-category" style="margin-bottom:8px;">Materiales · Dic 2025</div>
+        <h3 class="font-display" style="font-size:1.3rem;font-weight:400;color:var(--espresso);margin-bottom:10px;line-height:1.3;">La vuelta a los materiales naturales en el diseño</h3>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.7;">Madera, lino y piedra: por qué los diseñadores vuelven a los orígenes para crear ambientes auténticos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" style="padding:80px 24px;" id="contacto">
+  <div style="max-width:680px;margin:0 auto;text-align:center;">
+    <div class="section-label reveal" style="justify-content:center;margin-bottom:16px;">Newsletter</div>
+    <h2 class="section-title reveal" style="transition-delay:0.1s;margin-bottom:12px;">
+      Suscríbete y <em>mantente</em><br />al día con el diseño
+    </h2>
+    <p class="reveal" style="transition-delay:0.2s;color:var(--text-muted);font-size:15px;line-height:1.75;margin-bottom:36px;">
+      Tendencias, proyectos exclusivos y consejos de nuestros diseñadores directo a tu bandeja.
+    </p>
+    <div class="reveal" style="transition-delay:0.3s;display:flex;gap:0;max-width:480px;margin:0 auto;">
+      <input class="newsletter-input" type="email" placeholder="Tu correo electrónico" style="flex:1;" />
+      <button class="btn-primary" style="white-space:nowrap;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Suscribirme</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section style="padding:80px 24px;text-align:center; " class="cta-final">
+  <div style="max-width:700px;margin:0 auto;" class="cta-final-content">
+    <p class="reveal" style="font-size:11px;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;">Empieza hoy</p>
+    <h2 class="font-display reveal" style="transition-delay:0.1s;font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--cream);line-height:1.15;margin-bottom:32px;">
+      Transforma tu espacio.<br /><em>Contáctanos ahora.</em>
+    </h2>
+    <a href="mailto:hola@massimo.mx" class="btn-primary reveal" style="transition-delay:0.2s;background:var(--gold);color:var(--espresso);">Agendar consulta gratis</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:72px 24px 32px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px;flex-wrap:wrap;" class="footer-grid">
+      <div>
+        <div class="footer-logo" style="margin-bottom:16px;">MASSIMO</div>
+        <p style="font-size:14px;line-height:1.75;color:rgba(245,240,232,0.5);max-width:280px;margin-bottom:28px;">
+          Transformamos tu visión en espacios bellamente diseñados. Muebles, decoración y experiencias únicas.
+        </p>
+        <p style="font-size:13px;color:rgba(245,240,232,0.4);">5609 Av. Reforma, Col. Juárez<br />Ciudad de México, CDMX</p>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-bottom:20px;">Empresa</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="#">Sobre nosotros</a>
+          <a href="#">Servicios</a>
+          <a href="#">Equipo</a>
+          <a href="#">Blog</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-bottom:20px;">Proyectos</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="#">Portafolio</a>
+          <a href="#">Residencial</a>
+          <a href="#">Comercial</a>
+          <a href="#">Consultoría</a>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,240,232,0.35);margin-bottom:20px;">Contacto</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="tel:+525512345678">+52 55 1234 5678</a>
+          <a href="mailto:hola@massimo.mx">hola@massimo.mx</a>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:24px;">
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">ig</a>
+          <a href="#" class="social-link">fb</a>
+          <a href="#" class="social-link">yt</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(245,240,232,0.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <p style="font-size:13px;color:rgba(245,240,232,0.3);">© 2025 Massimo. Todos los derechos reservados.</p>
+      <div style="display:flex;gap:24px;">
+        <a href="#" style="font-size:12px;color:rgba(245,240,232,0.3);text-decoration:none;">Términos</a>
+        <a href="#" style="font-size:12px;color:rgba(245,240,232,0.3);text-decoration:none;">Privacidad</a>
+      </div>
+    </div>
+  </div>
+  <style>
+    @media(max-width:768px) { .footer-grid { grid-template-columns: 1fr 1fr !important; } }
+    @media(max-width:480px) { .footer-grid { grid-template-columns: 1fr !important; } }
+  </style>
+</footer>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<a href="https://wa.me/5215512345678" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Counter animation
+  let counted = false;
+  const counterObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      document.querySelectorAll('.counter-num[data-target]').forEach(el => {
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = Math.ceil(target / 60);
+        const interval = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = current + (el.dataset.target === '98' ? '' : '+');
+          if (current >= target) clearInterval(interval);
+        }, 20);
+      });
+    }
+  }, { threshold: 0.3 });
+  const countersEl = document.getElementById('counters');
+  if (countersEl) counterObserver.observe(countersEl);
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+</script>
+</body>
+</html>
